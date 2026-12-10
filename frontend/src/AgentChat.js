@@ -196,8 +196,8 @@ function ChatItemCard({ item }) {
   const pct = item.confidence_percent;
 
   return (
-    <div style={st.itemCard}>
-      <div style={st.itemImgWrap}>
+    <div className="fa-item-card" style={st.itemCard}>
+      <div className="fa-item-img-wrap" style={st.itemImgWrap}>
         {img ? (
           <a href={img} target="_blank" rel="noopener noreferrer" title="Open photo">
             <img src={img} alt={item.title} style={st.itemImg} onError={() => setImgError(true)} loading="lazy" />
@@ -214,7 +214,7 @@ function ChatItemCard({ item }) {
           )}
           {item.status === 'matched' && <span style={st.matchedBadge}>✓ Matched</span>}
         </div>
-        <p style={st.itemTitle}>{item.title}</p>
+        <p className="fa-item-title" style={st.itemTitle}>{item.title}</p>
         {item.description && <p style={st.itemDesc}>{item.description}</p>}
         <div style={st.itemMeta}>
           {item.location && <span style={st.metaRow}><MapPin size={12} strokeWidth={1.5} color="#7a8eaa" /><span style={st.metaText}>{item.location}</span></span>}
@@ -273,51 +273,51 @@ export default function AgentChat({ chat, demo, onSignIn, onPrefillReport }) {
   const suggestions = demo ? DEMO_SUGGESTIONS : SUGGESTIONS;
 
   return (
-    <div style={st.page}>
+    <div className="fa-chat-page" style={st.page}>
       <style>{chatCss}</style>
 
-      <div style={st.pageHeader}>
+      <div className="fa-chat-page-header" style={st.pageHeader}>
         <p style={st.eyebrow}>AI Assistant</p>
         <h2 style={st.pageTitle}>Ask Findora</h2>
-        <p style={st.pageSub}>Describe what you lost or found in your own words. The assistant searches the reports, shows photos of possible matches and helps you file a report.</p>
+        <p className="fa-chat-page-sub" style={st.pageSub}>Describe what you lost or found in your own words. The assistant searches the reports, shows photos of possible matches and helps you file a report.</p>
       </div>
 
       {demo && (
-        <div style={st.demoBanner}>
+        <div className="fa-demo-banner" style={st.demoBanner}>
           <div style={st.demoIcon}><Lock size={16} color="#1e3a5f" strokeWidth={1.8} /></div>
-          <div style={{ flex: 1, minWidth: 200 }}>
+          <div className="fa-demo-text-wrap" style={{ flex: 1, minWidth: 0 }}>
             <p style={st.demoTitle}>You're in demo mode</p>
-            <p style={st.demoText}>Sign in to search reports, see item photos, check your matches and draft reports. In demo mode the assistant can only explain how Findora works.</p>
+            <p className="fa-demo-text" style={st.demoText}>Sign in to search reports, see item photos, check your matches and draft reports. In demo mode the assistant can only explain how Findora works.</p>
           </div>
-          <button type="button" style={st.demoBtn} onClick={onSignIn}>Sign in</button>
+          <button type="button" className="fa-demo-btn" style={st.demoBtn} onClick={onSignIn}>Sign in</button>
         </div>
       )}
 
-      <div style={st.card}>
-        <div style={st.header}>
-          <div style={st.headerIcon}><Sparkles size={17} color="#ffffff" strokeWidth={1.8} /></div>
+      <div className="fa-chat-card" style={st.card}>
+        <div className="fa-chat-header" style={st.header}>
+          <div className="fa-chat-header-icon" style={st.headerIcon}><Sparkles size={17} color="#ffffff" strokeWidth={1.8} /></div>
           <div style={{ flex: 1, minWidth: 0 }}>
-            <div style={st.headerTitle}>Findora Assistant</div>
-            <div style={st.headerSub}>{demo ? 'Demo mode · explains how Findora works' : 'Searches reports, checks your matches, drafts new reports'}</div>
+            <div className="fa-chat-header-title" style={st.headerTitle}>Findora Assistant</div>
+            <div className="fa-chat-header-sub" style={st.headerSub}>{demo ? 'Demo mode · explains how Findora works' : 'Searches reports, checks your matches, drafts new reports'}</div>
           </div>
           {!fresh && (
-            <button type="button" style={st.newChatBtn} onClick={reset} disabled={busy} title="Start a new conversation">
+            <button type="button" className="fa-new-chat-btn" style={st.newChatBtn} onClick={reset} disabled={busy} title="Start a new conversation">
               <RotateCcw size={13} strokeWidth={1.8} /> New chat
             </button>
           )}
         </div>
 
-        <div style={st.list} ref={listRef}>
+        <div className="fa-chat-list" style={st.list} ref={listRef}>
           {messages.map((m, i) => {
             if (m.role === 'user') {
-              return <div key={i} className="fa-msg" style={st.userBubble}>{m.content}</div>;
+              return <div key={i} className="fa-msg fa-user-bubble" style={st.userBubble}>{m.content}</div>;
             }
             const drafts = (m.actions || []).filter((a) => a.type === 'prefill_report');
             return (
-              <div key={i} className="fa-msg" style={st.botRow}>
-                <div style={st.botAvatar}><Sparkles size={13} color="#ffffff" strokeWidth={1.8} /></div>
-                <div style={st.botCol}>
-                  <div style={m.error ? st.errorBubble : st.botBubble}>
+              <div key={i} className="fa-msg fa-bot-row" style={st.botRow}>
+                <div className="fa-bot-avatar" style={st.botAvatar}><Sparkles size={13} color="#ffffff" strokeWidth={1.8} /></div>
+                <div className="fa-bot-col" style={st.botCol}>
+                  <div className="fa-bot-bubble" style={m.error ? st.errorBubble : st.botBubble}>
                     {m.error ? m.content : <RichText text={m.content} />}
                     {drafts.map((a, j) => (
                       <button key={j} type="button" style={st.draftBtn} onClick={() => onPrefillReport(a.draft)}>
@@ -326,7 +326,7 @@ export default function AgentChat({ chat, demo, onSignIn, onPrefillReport }) {
                     ))}
                   </div>
                   {m.items && m.items.length > 0 && (
-                    <div style={st.cardGrid}>
+                    <div className="fa-card-grid" style={st.cardGrid}>
                       {m.items.map((it) => <ChatItemCard key={it.item_id} item={it} />)}
                     </div>
                   )}
@@ -343,16 +343,16 @@ export default function AgentChat({ chat, demo, onSignIn, onPrefillReport }) {
           })}
 
           {fresh && (
-            <div style={st.chips}>
+            <div className="fa-chips" style={st.chips}>
               {suggestions.map((s) => (
-                <button key={s} type="button" style={st.chip} onClick={() => send(s)} disabled={busy}>{s}</button>
+                <button key={s} type="button" className="fa-chip" style={st.chip} onClick={() => send(s)} disabled={busy}>{s}</button>
               ))}
             </div>
           )}
 
           {busy && (
-            <div style={st.botRow}>
-              <div style={st.botAvatar}><Sparkles size={13} color="#ffffff" strokeWidth={1.8} /></div>
+            <div className="fa-bot-row" style={st.botRow}>
+              <div className="fa-bot-avatar" style={st.botAvatar}><Sparkles size={13} color="#ffffff" strokeWidth={1.8} /></div>
               <div style={st.typingBubble} aria-label="Assistant is thinking">
                 <span className="fa-dot" /><span className="fa-dot" /><span className="fa-dot" />
               </div>
@@ -360,8 +360,9 @@ export default function AgentChat({ chat, demo, onSignIn, onPrefillReport }) {
           )}
         </div>
 
-        <form style={st.inputRow} onSubmit={onSubmit}>
+        <form className="fa-input-row" style={st.inputRow} onSubmit={onSubmit}>
           <input
+            className="fa-input"
             style={st.input}
             value={input}
             onChange={(e) => setInput(e.target.value)}
@@ -369,7 +370,7 @@ export default function AgentChat({ chat, demo, onSignIn, onPrefillReport }) {
             aria-label="Message the Findora assistant"
             maxLength={500}
           />
-          <button type="submit" style={{ ...st.sendBtn, opacity: busy || !input.trim() ? 0.5 : 1 }}
+          <button type="submit" className="fa-send-btn" style={{ ...st.sendBtn, opacity: busy || !input.trim() ? 0.5 : 1 }}
             disabled={busy || !input.trim()} aria-label="Send message">
             <Send size={17} />
           </button>
@@ -388,6 +389,50 @@ const chatCss = `
   .fa-dot:nth-child(2) { animation-delay: 0.15s; }
   .fa-dot:nth-child(3) { animation-delay: 0.3s; }
   @keyframes faDot { 0%, 80%, 100% { opacity: 0.3; transform: translateY(0); } 40% { opacity: 1; transform: translateY(-3px); } }
+
+  .fa-chat-card {
+    height: min(640px, calc(100vh - 230px));
+    height: min(640px, calc(100dvh - 230px));
+    min-height: 400px;
+  }
+
+  @media (max-width: 640px) {
+    .fa-chat-page { padding-top: 14px !important; }
+    .fa-chat-page-header { margin-bottom: 12px !important; }
+    .fa-chat-page-sub { font-size: 12.5px !important; line-height: 1.5 !important; margin-top: 4px !important; }
+    .fa-demo-banner { padding: 10px 12px !important; margin-bottom: 12px !important; gap: 10px !important; align-items: flex-start !important; }
+    .fa-demo-text { font-size: 12px !important; line-height: 1.45 !important; }
+    .fa-demo-btn { width: 100%; padding: 8px 14px !important; font-size: 12.5px !important; }
+    .fa-chat-card {
+      height: calc(100vh - 210px);
+      height: clamp(340px, calc(100dvh - 210px), 560px);
+      border-radius: 14px !important;
+    }
+    .fa-chat-header { padding: 10px 12px !important; gap: 9px !important; }
+    .fa-chat-header-icon { width: 28px !important; height: 28px !important; border-radius: 8px !important; }
+    .fa-chat-header-title { font-size: 13.5px !important; }
+    .fa-chat-header-sub { font-size: 11px !important; }
+    .fa-new-chat-btn { padding: 5px 8px !important; font-size: 11.5px !important; }
+    .fa-chat-list { padding: 12px 10px !important; gap: 10px !important; }
+    .fa-user-bubble { max-width: 86% !important; padding: 9px 12px !important; font-size: 13.5px !important; line-height: 1.5 !important; }
+    .fa-bot-row { gap: 7px !important; }
+    .fa-bot-avatar { width: 22px !important; height: 22px !important; border-radius: 7px !important; }
+    .fa-bot-col { max-width: calc(100% - 29px) !important; gap: 6px !important; }
+    .fa-bot-bubble { max-width: 100% !important; padding: 9px 12px !important; font-size: 13.5px !important; line-height: 1.5 !important; }
+    .fa-chips { padding-left: 0 !important; gap: 6px !important; }
+    .fa-chip { padding: 7px 11px !important; font-size: 12.5px !important; border-radius: 14px !important; line-height: 1.35 !important; text-align: left !important; max-width: 100%; }
+    .fa-card-grid { grid-template-columns: 1fr !important; gap: 8px !important; }
+    .fa-item-card { gap: 9px !important; padding: 8px !important; }
+    .fa-item-img-wrap { width: 72px !important; height: 72px !important; }
+    .fa-item-title { white-space: normal !important; display: -webkit-box !important; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; font-size: 13px !important; }
+    .fa-input-row { padding: 8px 10px !important; gap: 8px !important; }
+    .fa-input { padding: 9px 12px !important; font-size: 16px !important; }
+    .fa-send-btn { width: 42px !important; height: 42px !important; }
+  }
+
+  @media (max-width: 640px) and (max-height: 640px) {
+    .fa-chat-card { height: clamp(280px, calc(100dvh - 170px), 440px); }
+  }
 `;
 
 const st = {
@@ -403,7 +448,7 @@ const st = {
   demoText: { fontSize: 12.5, color: '#5c718a', lineHeight: 1.55, marginTop: 2 },
   demoBtn: { padding: '9px 22px', background: '#1e3a5f', color: '#fff', borderRadius: 9, fontSize: 13, fontWeight: 600, cursor: 'pointer', border: 'none', fontFamily: 'inherit' },
 
-  card: { background: '#ffffff', border: '1px solid #dde3ed', borderRadius: 16, overflow: 'hidden', display: 'flex', flexDirection: 'column', height: 'min(680px, calc(100vh - 230px))', minHeight: 420 },
+  card: { background: '#ffffff', border: '1px solid #dde3ed', borderRadius: 16, overflow: 'hidden', display: 'flex', flexDirection: 'column' },
   header: { padding: '13px 16px', borderBottom: '1px solid #eef1f6', display: 'flex', alignItems: 'center', gap: 11 },
   headerIcon: { width: 32, height: 32, borderRadius: 9, background: '#1e3a5f', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 },
   headerTitle: { fontWeight: 600, fontSize: 14.5, color: '#0f172a' },

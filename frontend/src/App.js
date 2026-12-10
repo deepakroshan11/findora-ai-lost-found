@@ -904,7 +904,7 @@ const FindoraApp = ({ showOnboarding, setShowOnboarding }) => {
       />
 
       <header style={s.header}>
-        <div style={s.headerInner}>
+        <div className="fa-header-inner" style={s.headerInner}>
           <div style={s.logo} onClick={() => { setActiveTab('home'); }} role="button" tabIndex={0}>
             <div style={s.logoMark}><Search size={15} color="#ffffff" strokeWidth={2} /></div>
             <div><p style={s.logoName}>Findora</p><p style={s.logoTag}>AI Lost &amp; Found</p></div>
@@ -931,7 +931,7 @@ const FindoraApp = ({ showOnboarding, setShowOnboarding }) => {
       </header>
 
       <nav style={s.nav}>
-        <div style={s.navInner}>
+        <div className="fa-nav-inner" style={s.navInner}>
           {[
             { id: 'home',    label: 'Home' },
             { id: 'report',  label: 'Report' },
@@ -939,7 +939,7 @@ const FindoraApp = ({ showOnboarding, setShowOnboarding }) => {
             { id: 'matches', label: `Matches${matches.length > 0 ? ` (${matches.length})` : ''}` },
             { id: 'assistant', label: 'Assistant' },
           ].map(tab => (
-            <button key={tab.id} onClick={() => handleTabClick(tab.id)}
+            <button key={tab.id} className="fa-nav-btn" onClick={() => handleTabClick(tab.id)}
               style={{ ...s.navBtn, color: activeTab === tab.id ? '#1e3a5f' : '#7a8eaa', borderBottom: `2px solid ${activeTab === tab.id ? '#1e3a5f' : 'transparent'}`, fontWeight: activeTab === tab.id ? 600 : 500 }}>
               {tab.label}
               {isGuest && (tab.id === 'report' || tab.id === 'matches') && <span style={s.lockIcon}>🔒</span>}
@@ -948,7 +948,7 @@ const FindoraApp = ({ showOnboarding, setShowOnboarding }) => {
         </div>
       </nav>
 
-      <main style={s.main}>
+      <main className={`fa-main${activeTab === 'assistant' ? ' fa-main-assistant' : ''}`} style={s.main}>
         <div className="tab-fade" key={activeTab}>
           {activeTab === 'home'    && <HomeTab stats={stats} activeCTA={activeCTA} setActiveCTA={setActiveCTA} setFormData={setFormData} setActiveTab={handleTabClick} />}
           {activeTab === 'report'  && <ReportTab formData={formData} setFormData={setFormData} formErrors={formErrors} setFormErrors={setFormErrors} previewUrl={previewUrl} setPreviewUrl={setPreviewUrl} loading={loading} handleSubmit={handleSubmit} getLocation={getLocation} showNotification={showNotificationMsg} />}
@@ -1026,6 +1026,16 @@ const globalCss = `
   ::-webkit-scrollbar { width: 5px; }
   ::-webkit-scrollbar-track { background: #f0f2f5; }
   ::-webkit-scrollbar-thumb { background: #c5d0e0; border-radius: 10px; }
+  .fa-nav-inner { scrollbar-width: none; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+  .fa-nav-inner::-webkit-scrollbar { display: none; }
+  .fa-nav-btn { white-space: nowrap; flex-shrink: 0; }
+  @media (max-width: 640px) {
+    .fa-header-inner { padding: 10px 12px !important; }
+    .fa-nav-inner { padding: 0 8px !important; }
+    .fa-nav-btn { padding: 11px 11px !important; font-size: 12.5px !important; }
+    .fa-main { padding: 0 12px 32px !important; }
+    .fa-main-assistant { padding-bottom: 16px !important; }
+  }
 `;
 
 // ─── Styles ───────────────────────────────────────────────────────────────────
